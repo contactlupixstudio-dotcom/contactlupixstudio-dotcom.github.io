@@ -1,5 +1,5 @@
 // Her yeni sürümde bu adı değiştir (v15 → v16 ...): telefonlar eski dosyaları atıp yenilerini indirir.
-const CACHE = 'tik-kule-v19';
+const CACHE = 'tik-kule-v20';
 
 // Yollar göreli: oyun GitHub Pages'te alt klasörde (kullanici.github.io/repo-adi/) de çalışır.
 const PRECACHE = [
@@ -42,6 +42,14 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
   const nav = e.request.mode === 'navigate';
+  if (nav || /\.(js|css)$/.test(url.pathname)) {
+    // Sayfa, JS ve CSS önce internetten: güncellemeler ilk açılışta görünür. İnternet yoksa önbellekten.
+    e.respondWith(fetch(e.request, { cache: 'no-cache' }).then((res) => {
+      if (res && res.status === 200) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }
+      return res;
+    }).catch(() => caches.match(e.request, { ignoreSearch: nav }).then((r) => r || caches.match('./'))));
+    return;
+  }
 
   e.respondWith(
     caches.match(e.request, { ignoreSearch: nav }).then((cached) => {
