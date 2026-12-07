@@ -2843,8 +2843,9 @@ function keyArtLevel(){
 }
 function splash(){
   const s1 = $('#splash1'), s2 = $('#splash2');
-  // Açılış ekranları kapalı: oyun direkt ana ekranla açılır, ses ilk dokunuşta başlar.
-  s1.hidden = s2.hidden = true; showHome(); addEventListener('pointerdown', () => ensureAudio(), { once:true, capture:true }); return;
+  if (location.hash === '#skip'){ s1.hidden = s2.hidden = true; showHome(); return; }
+  // DOKUN yok: LUPIX ve yükleme ekranı kendiliğinden geçer, ses ilk dokunuşta açılır.
+  addEventListener('pointerdown', () => ensureAudio(), { once:true, capture:true });
   if (THEME !== 'noel'){ $('#kaRib').textContent = '★ ŞEKER ŞÖLENİ ★'; document.querySelectorAll('.xh').forEach(e => e.remove()); }
   setScreen(null); document.body.classList.add('insplash'); mode = 'level'; buildLevel(keyArtLevel()); state = 'splash';
   ensureAudio(true);
@@ -2853,13 +2854,12 @@ function splash(){
     setTimeout(() => { s1.classList.add('fade'); s2.hidden = false; }, 3500);
     setTimeout(() => { s1.hidden = true; }, 4100); };
   if (actx && actx.state === 'running') run(() => sfx.lpx());
-  else {
-    $('#lpGate').hidden = false;
-    s1.addEventListener('pointerdown', () => { ensureAudio(true); const play = () => sfx.lpx(); run(() => { if (actx && actx.state === 'running') play(); else if (actx) actx.resume().then(play).catch(()=>{}); }); }, { once:true });
-  }
+  else run(() => { if (actx) actx.resume().then(() => { if (actx.state === 'running') sfx.lpx(); }).catch(()=>{}); });
   let p = 0; const bar = $('#ldBar'), ic = $('#ldIc');
-  const iv = setInterval(() => { if (s2.hidden) return; p = Math.min(100, p + 2.5 + Math.random()*4); bar.style.width = p + '%'; ic.style.left = p + '%'; if (p >= 100){ clearInterval(iv); $('#ldTxt').textContent = 'Başlamak için dokun'; $('#ldTxt').classList.add('tap'); s2.classList.add('ready'); } }, 70);
-  s2.onclick = () => { if (!s2.classList.contains('ready')) return; ensureAudio(); sfx.click(); if (THEME === 'noel') sfx.bell(); wipe(() => { s2.hidden = true; document.body.classList.remove('insplash'); showHome(); if (calReady()) setTimeout(() => { if (modal.hidden) showCal(); }, 450); }); };
+  const iv = setInterval(() => { if (s2.hidden) return; p = Math.min(100, p + 2.5 + Math.random()*4); bar.style.width = p + '%'; ic.style.left = p + '%'; if (p >= 100){ clearInterval(iv); s2.classList.add('ready'); setTimeout(enter, 350); } }, 70);
+  let entered = false;
+  const enter = () => { if (entered) return; entered = true; ensureAudio(); if (THEME === 'noel') sfx.bell(); wipe(() => { s2.hidden = true; document.body.classList.remove('insplash'); showHome(); if (calReady()) setTimeout(() => { if (modal.hidden) showCal(); }, 450); }); };
+  s2.onclick = () => { if (s2.classList.contains('ready')) enter(); };
 }
 
 /* =========================================================

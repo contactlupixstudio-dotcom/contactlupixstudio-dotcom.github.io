@@ -1,5 +1,5 @@
 /* Haritacı — çevrimdışı çalışma. Güncelleme yayınlarken CACHE sürümünü artır. */
-const CACHE = 'haritaci-v2';
+const CACHE = 'haritaci-v3';
 const FILES = ['./', 'index.html', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
