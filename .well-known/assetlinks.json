@@ -63,6 +63,7 @@
       "namespace": "android_app",
       "package_name": "com.lupixstudio.digdeep",
       "sha256_cert_fingerprints": [
+        "73:A2:78:24:F0:0A:91:5C:52:09:EC:92:4F:60:74:BD:18:25:42:22:70:9D:E4:41:9B:F2:EB:D4:BE:FC:F3:2F",
         "97:53:74:35:36:3E:0C:FC:0E:A9:50:31:6E:AC:C2:DB:4A:B8:86:4D:E4:E7:98:6E:25:CA:E1:49:46:6C:C1:87",
         "47:90:88:97:88:28:33:92:FA:B1:60:96:1F:2C:F6:D5:99:CB:2C:D0:7D:90:9A:9B:4C:76:B8:2C:41:46:DB:EE",
         "DB:1B:85:02:93:3F:A0:96:32:47:1E:A3:E1:37:9A:9C:0D:80:E9:A9:6F:3B:14:40:B0:D5:A6:5C:94:7C:28:C9"
