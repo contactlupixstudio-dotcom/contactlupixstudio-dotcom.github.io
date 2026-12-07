@@ -180,9 +180,14 @@
     sound();
     setTimeout(finish, 3500);
   }
-  // DOKUN ekranı yok: animasyon her zaman kendiliğinden oynar.
-  if (ctx && ctx.state !== 'running') {
-    try { var rp = ctx.resume(); if (rp && rp.catch) rp.catch(function () {}); } catch (e) {}
-    setTimeout(go, 120);
-  } else go();
+  // DOKUN ekranı yok: animasyon kendiliğinden oynar. Takılmasın diye sayfa yüklenip
+  // oyunun ilk hazırlığı bitince başlar (o ana kadar siyah ekran).
+  function start() {
+    if (ctx && ctx.state !== 'running') {
+      try { var rp = ctx.resume(); if (rp && rp.catch) rp.catch(function () {}); } catch (e) {}
+    }
+    requestAnimationFrame(function () { requestAnimationFrame(go); });
+  }
+  if (document.readyState === 'complete') setTimeout(start, 60);
+  else window.addEventListener('load', function () { setTimeout(start, 60); }, { once: true });
 })();

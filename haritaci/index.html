@@ -322,11 +322,16 @@ body.devRun #start .tag{color:#ffcf6a}
     sound();
     setTimeout(finish, 3500);
   }
-  // DOKUN ekranı yok: animasyon her zaman kendiliğinden oynar.
-  if (ctx && ctx.state !== 'running') {
-    try { var rp = ctx.resume(); if (rp && rp.catch) rp.catch(function () {}); } catch (e) {}
-    setTimeout(go, 120);
-  } else go();
+  // DOKUN ekranı yok: animasyon kendiliğinden oynar. Takılmasın diye sayfa yüklenip
+  // oyunun ilk hazırlığı bitince başlar (o ana kadar siyah ekran).
+  function start() {
+    if (ctx && ctx.state !== 'running') {
+      try { var rp = ctx.resume(); if (rp && rp.catch) rp.catch(function () {}); } catch (e) {}
+    }
+    requestAnimationFrame(function () { requestAnimationFrame(go); });
+  }
+  if (document.readyState === 'complete') setTimeout(start, 60);
+  else window.addEventListener('load', function () { setTimeout(start, 60); }, { once: true });
 })();
 
 </script>
@@ -4204,7 +4209,9 @@ document.addEventListener('contextmenu',e=>e.preventDefault());
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}}
 
 resize();
-setTimeout(()=>{
+// Dünya üretimi ağır: LUPIX introsu oynarken başlarsa intro takılır, o yüzden intro bitince başlar.
+function afterIntro(f){if(document.getElementById('lpi')){let done=false;const g=()=>{if(!done){done=true;f();}};window.addEventListener('lupix-intro-done',g,{once:true});setTimeout(g,8000);}else f();}
+afterIntro(()=>setTimeout(()=>{
   const t0=performance.now();genWorld();const t1=performance.now();initNPCs();genPeople();window.__genT=[Math.round(t1-t0),Math.round(performance.now()-t1)];
   const had=load();recalcHp();
   for(const b of S.builds)applyBuild(b,false);
@@ -4221,7 +4228,7 @@ setTimeout(()=>{
     tp:(x,y)=>{P.x=x;P.y=y;camX=x;camY=y;P.lastTile=-1;PZ=mzAt(x,y);camZ=PZ;},setTod:t=>{S.tod=t;},enterBuilding,exitBuilding,talkTo,openNote,giveTool,giveWeapon,addInv,startQuest,advance,finish,checkQuests,doAction,attack,horseAction,
     revealAll:()=>{for(let i=0;i<N;i++)if(!explored[i]){explored[i]=1;setMapPixel(i);if(mainComp[i]){exploredCount++;ctyExp[CTY[i]]++;}}mapDirty=true;},canStand,passable,startBuild:id=>startBuild(BUILD_DEFS.find(d=>d.id===id)),placeBuild,BUILD,
     w4:W4DBG,MASSIFS,PEAKS,MZ,mzAt,scene:()=>scene,mtxBake,setNextHit:v=>{nextHit=v;},saveNow:()=>save(),land:{FID,FDEP,MREG,MDEP,FORESTS,MINES,LUMBER,river,obj,biome,enterMine,mineFocus,mineDig,mineUp,mineDown,genMineLevel,BUILDINGS,NPCS},atlas:{atBlock,atState,atBuildRect},revealAt:(x,y,r)=>reveal(x,y,r),get PZ(){return PZ;},openBigMap,closeBigMap,openPanel,closePanel,stats:()=>({COUNTABLE,exploredCount,pct:pct()}),save,questTarget,computeFocus:()=>computeFocus(),hurtPlayer,respawn,findFree};
-},30);
+},30));
 })();
 </script>
 </body>

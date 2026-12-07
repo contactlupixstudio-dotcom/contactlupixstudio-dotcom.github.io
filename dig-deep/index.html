@@ -179,8 +179,17 @@
 		return allPromise;
 	}
 	let unpacked = 0;
+	// LUPIX introsu oynarken ağır açma işi yapılmaz (intro takılmasın): indirme sürer, açma intro bitince başlar.
+	function introDone() {
+		return new Promise(function (r) {
+			if (!document.getElementById('lpi')) return r();
+			window.addEventListener('lupix-intro-done', r, { once: true });
+			setTimeout(r, 8000);
+		});
+	}
 	async function serve(name) {
 		const all = await loadAll();
+		await introDone();
 		note('Açılıyor…');
 		const body = await new Response(new Blob([all.data[name]]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 		log(name + ' hazır (' + (body.byteLength / 1048576).toFixed(1) + ' MB)');
@@ -480,11 +489,16 @@ body {
     sound();
     setTimeout(finish, 3500);
   }
-  // DOKUN ekranı yok: animasyon her zaman kendiliğinden oynar.
-  if (ctx && ctx.state !== 'running') {
-    try { var rp = ctx.resume(); if (rp && rp.catch) rp.catch(function () {}); } catch (e) {}
-    setTimeout(go, 120);
-  } else go();
+  // DOKUN ekranı yok: animasyon kendiliğinden oynar. Takılmasın diye sayfa yüklenip
+  // oyunun ilk hazırlığı bitince başlar (o ana kadar siyah ekran).
+  function start() {
+    if (ctx && ctx.state !== 'running') {
+      try { var rp = ctx.resume(); if (rp && rp.catch) rp.catch(function () {}); } catch (e) {}
+    }
+    requestAnimationFrame(function () { requestAnimationFrame(go); });
+  }
+  if (document.readyState === 'complete') setTimeout(start, 60);
+  else window.addEventListener('load', function () { setTimeout(start, 60); }, { once: true });
 })();
 
 </script>

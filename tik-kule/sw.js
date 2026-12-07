@@ -1,5 +1,5 @@
 // Her yeni sürümde bu adı değiştir (v15 → v16 ...): telefonlar eski dosyaları atıp yenilerini indirir.
-const CACHE = 'tik-kule-v20';
+const CACHE = 'tik-kule-v21';
 
 // Yollar göreli: oyun GitHub Pages'te alt klasörde (kullanici.github.io/repo-adi/) de çalışır.
 const PRECACHE = [
