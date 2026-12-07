@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Tık Kule</title>
+    <link
+      rel="preload"
+      href="fonts/fredoka-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#d4e9ff" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+  </head>
+  <body>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      style="position: absolute; width: 0; height: 0; overflow: hidden"
+      aria-hidden="true"
+    >
+      <symbol id="i-coin" viewBox="0 0 40 40">
+        <circle
+          cx="20"
+          cy="22"
+          r="14"
+          fill="#e08e00"
+          stroke="#123b4a"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <circle
+          cx="20"
+          cy="19"
+          r="14"
+          fill="#ffcf33"
+          stroke="#123b4a"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <circle cx="20" cy="19" r="9.5" fill="#ffe27a" stroke="#e59a00" stroke-width="2" />
+        <path
+          d="M20.00,13.40 L21.47,16.98 L25.33,17.27 L22.38,19.77 L23.29,23.53 L20.00,21.50 L16.71,23.53 L17.62,19.77 L14.67,17.27 L18.53,16.98Z"
+          fill="#f5a300"
+        />
+        <ellipse
+          cx="13.5"
+          cy="12.5"
+          rx="4"
+          ry="2"
+          fill="#fff"
+          opacity=".75"
+          transform="rotate(-35 13.5 12.5)"
+        />
+      </symbol>
+      <symbol id="i-trophy" viewBox="0 0 40 40">
+        <path
+          d="M12 10H7.5a4.2 4.2 0 0 0 4.8 8.6M28 10h4.5a4.2 4.2 0 0 1-4.8 8.6"
+          fill="none"
+          stroke="#123b4a"
+          stroke-width="5.6"
+          stroke-linecap="round"
+        />
+        <path
+          d="M12 10H7.5a4.2 4.2 0 0 0 4.8 8.6M28 10h4.5a4.2 4.2 0 0 1-4.8 8.6"
+          fill="none"
+          stroke="#ffcf33"
+          stroke-width="2.4"
+          stroke-linecap="round"
+        />
+        <path
+          d="M11 6h18v9a9 9 0 0 1-18 0z"
+          fill="#ffcf33"
+          stroke="#123b4a"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <rect
+          x="17"
+          y="23"
+          width="6"
+          height="5.5"
+          fill="#e59a00"
+          stroke="#123b4a"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <rect
+          x="10.5"
+          y="28"
+          width="19"
+          height="7"
+          rx="2.2"
+          fill="#ff9f1c"
+          stroke="#123b4a"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <path
+          d="M20.00,9.50 L21.06,12.04 L23.80,12.26 L21.71,14.06 L22.35,16.74 L20.00,15.30 L17.65,16.74 L18.29,14.06 L16.20,12.26 L18.94,12.04Z"
+          fill="#fff3b0"
+        />
+        <path
+          d="M14.5 9v5.5a5.5 5.5 0 0 0 1.8 4"
+          fill="none"
+          stroke="#fff"
+          stroke-width="2"
+          stroke-linecap="round"
+          opacity=".7"
+        />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 40 40">
+        <path d="M20 4L33 9v10c0 8-6 13.5-13 17C13 32.5 7 27 7 19V9z" fill="#2fc4e0" />
+        <path d="M20 4L7 9v10c0 8 6 13.5 13 17z" fill="#86e6f7" />
+        <path
+          d="M20 4L33 9v10c0 8-6 13.5-13 17C13 32.5 7 27 7 19V9z"
+          fill="none"
+          stroke="#123b4a"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <path
+          d="M20.00,13.00 L21.59,16.82 L25.71,17.15 L22.57,19.83 L23.53,23.85 L20.00,21.70 L16.47,23.85 L17.43,19.83 L14.29,17.15 L18.41,16.82Z"
+          fill="#fff"
+          stroke="#123b4a"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="i-gear" viewBox="0 0 40 40">
+        <path
+          d="M31.58,17.75 L35.42,18.38 L35.42,21.62 L31.58,22.25 L29.78,26.60 L32.05,29.75 L29.75,32.05 L26.60,29.78 L22.25,31.58 L21.62,35.42 L18.38,35.42 L17.75,31.58 L13.40,29.78 L10.25,32.05 L7.95,29.75 L10.22,26.60 L8.42,22.25 L4.58,21.62 L4.58,18.38 L8.42,17.75 L10.22,13.40 L7.95,10.25 L10.25,7.95 L13.40,10.22 L17.75,8.42 L18.38,4.58 L21.62,4.58 L22.25,8.42 L26.60,10.22 L29.75,7.95 L32.05,10.25 L29.78,13.40Z"
+          fill="#fff7e8"
+          stroke="#123b4a"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <circle
+          cx="20"
+          cy="20"
+          r="5"
+          fill="#ff9f1c"
+          stroke="#123b4a"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="i-wheel" viewBox="0 0 40 40">
+        <path d="M20,22 L20.00,8.00 A14,14 0 0 1 29.90,12.10Z" fill="#ff6fae" />
+        <path d="M20,22 L29.90,12.10 A14,14 0 0 1 34.00,22.00Z" fill="#ffd84d" />
+        <path d="M20,22 L34.00,22.00 A14,14 0 0 1 29.90,31.90Z" fill="#2fc4e0" />
+        <path d="M20,22 L29.90,31.90 A14,14 0 0 1 20.00,36.00Z" fill="#ff9f1c" />
+        <path d="M20,22 L20.00,36.00 A14,14 0 0 1 10.10,31.90Z" fill="#a78bfa" />
+        <path d="M20,22 L10.10,31.90 A14,14 0 0 1 6.00,22.00Z" fill="#5ee08a" />
+        <path d="M20,22 L6.00,22.00 A14,14 0 0 1 10.10,12.10Z" fill="#ff8cc6" />
+        <path d="M20,22 L10.10,12.10 A14,14 0 0 1 20.00,8.00Z" fill="#7fe3f5" />
+        <circle
+          cx="20"
+          cy="22"
+          r="14"
+          fill="none"
+          stroke="#123b4a"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <circle
+          cx="20"
+          cy="22"
+          r="3.6"
+          fill="#fff"
+          stroke="#123b4a"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <path
+          d="M20 12.5L15.6 4.5h8.8z"
+          fill="#e0418a"
+          stroke="#123b4a"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="i-balloon" viewBox="0 0 40 40">
+        <path
+          d="M20 30q-3.5 3.5 0 6.5q2.6 2 0 3.5"
+          fill="none"
+          stroke="#123b4a"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+        <path
+          d="M20 3c8 0 12.5 6.5 12.5 12.5C32.5 23 25.5 28.5 20 30c-5.5-1.5-12.5-7-12.5-14.5C7.5 9.5 12 3 20 3z"
+          fill="#ff6fae"
+          stroke="#123b4a"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <path
+          d="M17.6 29.5h4.8l1.3 3h-7.4z"
+          fill="#e0418a"
+          stroke="#123b4a"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <ellipse
+          cx="14.5"
+          cy="11.5"
+          rx="2.8"
+          ry="5"
+          fill="#fff"
+          opacity=".75"
+          transform="rotate(22 14.5 11.5)"
+        />
+      </symbol>
+      <symbol id="i-book" viewBox="0 0 40 40">
+        <path
+          d="M4 12q0-2.5 2.5-2.5h27Q36 9.5 36 12v20q0 2.5-2.5 2.5h-27Q4 34.5 4 32z"
+          fill="#e0418a"
+          stroke="#123b4a"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <path
+          d="M20 12.5c-4.5-3.5-9.5-4-13-3v20c3.5-1 8.5-.5 13 3z"
+          fill="#fff7e8"
+          stroke="#123b4a"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <path
+          d="M20 12.5c4.5-3.5 9.5-4 13-3v20c-3.5-1-8.5-.5-13 3z"
+          fill="#fff7e8"
+          stroke="#123b4a"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <path
+          d="M10 15.5q4-1 7 1M10 20q4-1 7 1M10 24.5q4-1 7 1"
+          fill="none"
+          stroke="#9fb3bd"
+          stroke-width="1.6"
+          stroke-linecap="round"
+        />
+        <path
+          d="M26.50,15.10 L27.68,17.88 L30.68,18.14 L28.40,20.12 L29.09,23.06 L26.50,21.50 L23.91,23.06 L24.60,20.12 L22.32,18.14 L25.32,17.88Z"
+          fill="#ffd84d"
+          stroke="#123b4a"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="i-tasks" viewBox="0 0 40 40">
+        <rect
+          x="7.5"
+          y="6"
+          width="25"
+          height="31"
+          rx="4"
+          fill="#2fc4e0"
+          stroke="#123b4a"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <rect x="11" y="10.5" width="18" height="23" rx="2" fill="#fff7e8" />
+        <rect
+          x="14"
+          y="3"
+          width="12"
+          height="7.5"
+          rx="2.6"
+          fill="#ffd84d"
+          stroke="#123b4a"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <path
+          d="M13.6 17.5l2.2 2.2 3.8-4.3M13.6 26l2.2 2.2 3.8-4.3"
+          fill="none"
+          stroke="#2fb35a"
+          stroke-width="2.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M22 18.5h4.2M22 27h4.2"
+          stroke="#9fb3bd"
+          stroke-width="2.2"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="i-gift" viewBox="0 0 40 40">
+        <rect
+          x="7"
+          y="17.5"
+          width="26"
+          height="18"
+          rx="3"
+          fill="#ff6fae"
+          stroke="#123b4a"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <rect
+          x="5"
+          y="11.5"
+          width="30"
+          height="8"
+          rx="3"
+          fill="#ff8cc6"
+          stroke="#123b4a"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <rect
+          x="17"
+          y="11.5"
+          width="6"
+          height="24"
+          fill="#ffd84d"
+          stroke="#123b4a"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <path
+          d="M20 11.5c-4-7-11-6-9-1.5 1.5 2.5 6 2 9 1.5zM20 11.5c4-7 11-6 9-1.5-1.5 2.5-6 2-9 1.5z"
+          fill="#ffd84d"
+          stroke="#123b4a"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <rect x="8.5" y="13.2" width="7" height="1.8" rx=".9" fill="#fff" opacity=".6" />
+      </symbol>
+      <symbol id="i-duel" viewBox="0 0 40 40">
+        <path
+          d="M12 12h16c5.5 0 9 5 9 11 0 5-2.5 8-5.5 8-2.5 0-4-2-5.5-4H14c-1.5 2-3 4-5.5 4C5.5 31 3 28 3 23c0-6 3.5-11 9-11z"
+          fill="#a78bfa"
+          stroke="#123b4a"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <path
+          d="M9.8 18.2h3v3h3v3h-3v3h-3v-3h-3v-3h3z"
+          fill="#fff"
+          stroke="#123b4a"
+          stroke-width="1.6"
+          stroke-linejoin="round"
+        />
+        <circle cx="27" cy="19.5" r="2.5" fill="#ffd84d" stroke="#123b4a" stroke-width="1.6" />
+        <circle cx="31.2" cy="23.6" r="2.5" fill="#ff6fae" stroke="#123b4a" stroke-width="1.6" />
+        <path d="M11 15h18" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".55" />
+      </symbol>
+      <symbol id="i-map" viewBox="0 0 40 40">
+        <path d="M4 9l9-3.5L27 9l9-3.5V31L27 34.5 13 31 4 34.5z" fill="#b8f2c7" />
+        <path d="M13 5.5L27 9v25.5L13 31z" fill="#8fe3a8" />
+        <path d="M13 5.5V31M27 9v25.5" stroke="#123b4a" stroke-width="1.8" />
+        <path
+          d="M4 9l9-3.5L27 9l9-3.5V31L27 34.5 13 31 4 34.5z"
+          fill="none"
+          stroke="#123b4a"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <path
+          d="M8 28c4-5 8-1 12-6s7-6 9-8"
+          fill="none"
+          stroke="#e0418a"
+          stroke-width="2.2"
+          stroke-dasharray="2.6 3"
+          stroke-linecap="round"
+        />
+        <path
+          d="M29.5 3.5c3.5 0 5.6 2.5 5.6 5.4 0 3.8-5.6 8.8-5.6 8.8s-5.6-5-5.6-8.8c0-2.9 2.1-5.4 5.6-5.4z"
+          fill="#ff5a5f"
+          stroke="#123b4a"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <circle cx="29.5" cy="9" r="2.1" fill="#fff" />
+      </symbol>
+      <symbol id="i-medal" viewBox="0 0 40 40">
+        <path
+          d="M11.5 3H19l4 13h-7.5z"
+          fill="#2fc4e0"
+          stroke="#123b4a"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <path
+          d="M28.5 3H21l-4 13h7.5z"
+          fill="#ff6fae"
+          stroke="#123b4a"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <circle
+          cx="20"
+          cy="24.5"
+          r="11"
+          fill="#ffcf33"
+          stroke="#123b4a"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <circle cx="20" cy="24.5" r="7.4" fill="#ffe27a" stroke="#e59a00" stroke-width="1.8" />
+        <path
+          d="M20.00,19.70 L21.23,22.80 L24.57,23.02 L22.00,25.15 L22.82,28.38 L20.00,26.60 L17.18,28.38 L18.00,25.15 L15.43,23.02 L18.77,22.80Z"
+          fill="#f5a300"
+        />
+      </symbol>
+      <symbol id="i-shop" viewBox="0 0 40 40">
+        <rect
+          x="6.5"
+          y="15"
+          width="27"
+          height="20"
+          rx="2.5"
+          fill="#2fc4e0"
+          stroke="#123b4a"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <rect
+          x="16"
+          y="23"
+          width="8"
+          height="12"
+          rx="1.5"
+          fill="#fff7e8"
+          stroke="#123b4a"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <rect
+          x="9.5"
+          y="20"
+          width="4.5"
+          height="5"
+          rx="1"
+          fill="#fff7e8"
+          stroke="#123b4a"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <rect
+          x="26"
+          y="20"
+          width="4.5"
+          height="5"
+          rx="1"
+          fill="#fff7e8"
+          stroke="#123b4a"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <path
+          d="M4 9l4-5h24l4 5v5a4 4 0 0 1-8 0 4 4 0 0 1-8 0 4 4 0 0 1-8 0 4 4 0 0 1-8 0z"
+          fill="#fff7e8"
+        />
+        <path d="M4 9l4-5h4v10a4 4 0 0 1-8 0zM20 4h8v10a4 4 0 0 1-8 0z" fill="#ff6fae" />
+        <path
+          d="M4 9l4-5h24l4 5v5a4 4 0 0 1-8 0 4 4 0 0 1-8 0 4 4 0 0 1-8 0 4 4 0 0 1-8 0z"
+          fill="none"
+          stroke="#123b4a"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="i-podium" viewBox="0 0 40 40">
+        <rect
+          x="3.5"
+          y="20"
+          width="11.5"
+          height="16"
+          rx="2"
+          fill="#cfe3ef"
+          stroke="#123b4a"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <rect
+          x="14.2"
+          y="14"
+          width="11.6"
+          height="22"
+          rx="2"
+          fill="#ffcf33"
+          stroke="#123b4a"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <rect
+          x="25"
+          y="24"
+          width="11.5"
+          height="12"
+          rx="2"
+          fill="#ffb07a"
+          stroke="#123b4a"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <path
+          d="M20.00,2.50 L21.29,5.72 L24.76,5.95 L22.09,8.18 L22.94,11.55 L20.00,9.70 L17.06,11.55 L17.91,8.18 L15.24,5.95 L18.71,5.72Z"
+          fill="#ffd84d"
+          stroke="#123b4a"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <path
+          d="M17.5 18.5h5M6.5 24h5M28 28h5"
+          stroke="#fff"
+          stroke-width="2"
+          stroke-linecap="round"
+          opacity=".7"
+        />
+      </symbol>
+      <symbol id="i-home" viewBox="0 0 40 40">
+        <path
+          d="M30,28 L34,24.6 V32.6 L30,36Z"
+          fill="#1690a6"
+          stroke="#123b4a"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <path
+          d="M5,28 H30 L34,24.6 H9Z"
+          fill="#86e6f7"
+          stroke="#123b4a"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <rect
+          x="5"
+          y="28"
+          width="25"
+          height="8"
+          rx="1.5"
+          fill="#2fc4e0"
+          stroke="#123b4a"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <rect x="7" y="29.6" width="21" height="1.6" rx=".8" fill="#fff" opacity=".55" />
+        <path
+          d="M27.5,20 L31.5,16.6 V24.6 L27.5,28Z"
+          fill="#d43f84"
+          stroke="#123b4a"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <path
+          d="M8.5,20 H27.5 L31.5,16.6 H12.5Z"
+          fill="#ffb3d4"
+          stroke="#123b4a"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <rect
+          x="8.5"
+          y="20"
+          width="19"
+          height="8"
+          rx="1.5"
+          fill="#ff6fae"
+          stroke="#123b4a"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <rect x="10.5" y="21.6" width="15" height="1.6" rx=".8" fill="#fff" opacity=".55" />
+        <path
+          d="M25,12 L29,8.6 V16.6 L25,20Z"
+          fill="#e0a800"
+          stroke="#123b4a"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <path
+          d="M12,12 H25 L29,8.6 H16Z"
+          fill="#fff0a8"
+          stroke="#123b4a"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <rect
+          x="12"
+          y="12"
+          width="13"
+          height="8"
+          rx="1.5"
+          fill="#ffd84d"
+          stroke="#123b4a"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <rect x="14" y="13.6" width="9" height="1.6" rx=".8" fill="#fff" opacity=".55" />
+        <path d="M18.5 9.5V2.5" stroke="#123b4a" stroke-width="2" stroke-linecap="round" />
+        <path
+          d="M19 2.5l6 2.3-6 2.4z"
+          fill="#ff5a5f"
+          stroke="#123b4a"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="i-user" viewBox="0 0 40 40">
+        <path
+          d="M6 36c0-9 6-13 14-13s14 4 14 13z"
+          fill="#2fc4e0"
+          stroke="#123b4a"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <circle
+          cx="20"
+          cy="14"
+          r="8"
+          fill="#ffd84d"
+          stroke="#123b4a"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <circle cx="17" cy="13" r="1.3" fill="#123b4a" />
+        <circle cx="23" cy="13" r="1.3" fill="#123b4a" />
+        <path
+          d="M16.8 16.5q3.2 2.6 6.4 0"
+          fill="none"
+          stroke="#123b4a"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="i-album" viewBox="0 0 40 40">
+        <rect
+          x="8"
+          y="4.5"
+          width="25"
+          height="31"
+          rx="3"
+          fill="#a78bfa"
+          stroke="#123b4a"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <rect
+          x="8"
+          y="4.5"
+          width="6.5"
+          height="31"
+          rx="2"
+          fill="#7c5ce0"
+          stroke="#123b4a"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <circle
+          cx="23.5"
+          cy="17"
+          r="6.8"
+          fill="#ffd84d"
+          stroke="#123b4a"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
+        <path
+          d="M23.50,13.00 L24.56,15.54 L27.30,15.76 L25.21,17.56 L25.85,20.24 L23.50,18.80 L21.15,20.24 L21.79,17.56 L19.70,15.76 L22.44,15.54Z"
+          fill="#fff"
+        />
+        <rect x="18" y="27" width="11" height="3.2" rx="1.6" fill="#fff7e8" />
+      </symbol>
+    </svg>
+    <script src="js/lupix-intro.js"></script>
+    <div id="wrap"
+      ><canvas id="c" aria-label="Tık Kule oyunu"></canvas
+      ><button id="snd" aria-label="Ses efektlerini aç veya kapat">🔊</button
+      ><button id="mus" aria-label="Müziği aç veya kapat">🎵</button
+      ><button id="shb" aria-label="Mağaza ve envanter">🛒</button
+      ><button id="pfb" aria-label="Profil">👤</button><div id="gd">🪙 0</div
+      ><button id="dx" aria-label="Düelloyu bitir">✖ Düello</button
+      ><button id="pz" aria-label="Duraklat">⏸</button
+      ><div id="lv"
+        ><button id="m10" aria-label="10 bölüm geri">«</button
+        ><button id="pv" aria-label="Önceki bölüm">‹</button><span id="lt">Bölüm 1</span
+        ><button id="nx" aria-label="Sonraki bölüm">›</button
+        ><button id="p10" aria-label="10 bölüm ileri">»</button></div
+      ><div id="shop"
+        ><div id="shh"
+          ><button id="tb1">🛍️ Mağaza</button><button id="tb2">🎒 Envanter</button
+          ><button id="tb3">📔 Albüm</button><span id="shg"></span
+          ><button id="shx" aria-label="Kapat">✕</button></div
+        ><div id="shl"></div></div
+      ><div id="pf"
+        ><div id="phh"
+          ><div id="ptabs"
+            ><button id="ptpro" aria-label="Profil"><i>👤</i><b>Profil</b></button
+            ><button id="ptmap" aria-label="Harita"><i>🗺️</i><b>Harita</b></button
+            ><button id="ptrank" aria-label="Sıralama"><i>📊</i><b>Sıralama</b></button
+            ><button id="ptspin" aria-label="Çark"><i>🎡</i><b>Çark</b></button
+            ><button id="ptball" aria-label="Balon"><i>🎈</i><b>Balon</b></button
+            ><button id="pttask" aria-label="Görevler"><i>📅</i><b>Görevler</b></button
+            ><button id="ptach" aria-label="Başarımlar"><i>🏆</i><b>Başarımlar</b></button
+            ><button id="ptstory" aria-label="Hikâye"><i>📖</i><b>Hikâye</b></button
+            ><button id="ptduo" aria-label="İki kişilik mod"><i>🎮</i><b>Düello</b></button
+            ><button id="ptset" aria-label="Ayarlar"><i>⚙️</i><b>Ayarlar</b></button
+            ><button id="ptwho" aria-label="Kişiler"><i>👥</i><b>Kişiler</b></button></div
+          ><button id="pfx" aria-label="Kapat">✕</button><span id="pg"></span></div
+        ><div id="pl"></div></div
+      ><div id="home"
+        ><div id="htop"
+          ><button id="hav" data-h="pro" aria-label="Profil"
+            ><span id="hmf"></span><span id="hmh"></span><i id="hlg"></i></button
+          ><div id="hres"
+            ><button class="hr" data-h="shop" aria-label="Altın ve mağaza"
+              ><svg class="ic" aria-hidden="true"><use href="#i-coin" /></svg><b id="hgold">0</b
+              ><i class="hpl">+</i></button
+            ><div class="hr"
+              ><svg class="ic" aria-hidden="true"><use href="#i-trophy" /></svg
+              ><b id="htro">0</b></div
+            ><div class="hr"
+              ><svg class="ic" aria-hidden="true"><use href="#i-shield" /></svg
+              ><b id="hsh">1</b></div
+            ><button id="hset" data-h="set" aria-label="Ayarlar"
+              ><svg class="ic" aria-hidden="true"><use href="#i-gear" /></svg></button></div
+          ><div id="hlb"
+            ><b id="hlgn"></b
+            ><div class="hbar"><i id="hlbf"></i><span id="hlbt"></span></div></div></div
+        ><div id="hmt"><span class="t1">Tık</span> <span class="t2">Kule</span></div
+        ><div class="hside l"
+          ><button data-h="spin"
+            ><span class="hi"
+              ><svg class="ic" aria-hidden="true"><use href="#i-wheel" /></svg
+              ><em id="hbsp"></em></span
+            ><b>Çark</b></button
+          ><button data-h="ball"
+            ><span class="hi"
+              ><svg class="ic" aria-hidden="true"><use href="#i-balloon" /></svg
+              ><em id="hbbl"></em></span
+            ><b>Balon</b></button
+          ><button data-h="story"
+            ><span class="hi"
+              ><svg class="ic" aria-hidden="true"><use href="#i-book" /></svg></span
+            ><b>Hikâye</b></button
+          ></div
+        ><div class="hside r"
+          ><button data-h="daily"
+            ><span class="hi"
+              ><svg class="ic" aria-hidden="true"><use href="#i-gift" /></svg
+              ><em id="hbdl"></em></span
+            ><b id="hdlt">Günlük</b></button
+          ><button data-h="task"
+            ><span class="hi"
+              ><svg class="ic" aria-hidden="true"><use href="#i-tasks" /></svg
+              ><em id="hbtk"></em></span
+            ><b>Görevler</b></button
+          ><button data-h="duo"
+            ><span class="hi"
+              ><svg class="ic" aria-hidden="true"><use href="#i-duel" /></svg></span
+            ><b>Düello</b></button
+          ></div
+        ><div id="hplay"
+          ><button class="hst" data-h="map"
+            ><svg class="ic" aria-hidden="true"><use href="#i-map" /></svg><b id="hmpn"></b
+            ><small>Harita</small></button
+          ><button id="hmp"><b id="hlv">Bölüm 1</b><small id="hsub"></small></button
+          ><button class="hst" data-h="ach"
+            ><svg class="ic" aria-hidden="true"><use href="#i-medal" /></svg><b id="hacn"></b
+            ><small>Başarımlar</small></button
+          ></div
+        ><nav id="hnav"
+          ><button data-h="shop"
+            ><svg class="ic" aria-hidden="true"><use href="#i-shop" /></svg><b>Mağaza</b></button
+          ><button data-h="rank"
+            ><svg class="ic" aria-hidden="true"><use href="#i-podium" /></svg
+            ><b>Sıralama</b></button
+          ><button class="on" data-h="home"
+            ><svg class="ic" aria-hidden="true"><use href="#i-home" /></svg><b>Ana Sayfa</b></button
+          ><button data-h="pro"
+            ><svg class="ic" aria-hidden="true"><use href="#i-user" /></svg><b>Profil</b></button
+          ><button data-h="alb"
+            ><svg class="ic" aria-hidden="true"><use href="#i-album" /></svg><b>Albüm</b></button
+          ></nav
+        ></div
+      ><div id="hdly"
+        ><div class="hdc"
+          ><div class="hrib">Günlük Ödül</div
+          ><button class="hx" data-x="1" aria-label="Kapat">✕</button
+          ><div id="hmd"></div></div></div
+      ><div id="pause"
+        ><h2>⏸ Duraklatıldı</h2><button data-p="resume">▶ Devam</button
+        ><button data-p="restart">🔄 Baştan başla</button><button data-p="home">🏠 Ana sayfa</button
+        ><button data-p="set">⚙️ Ayarlar</button></div
+      ><div id="try"
+        ><span id="trn"></span><button id="trb"></button
+        ><button id="trx" aria-label="Kapat">✖</button></div
+      ><div id="ob"></div
+      ><div id="rm"
+        ><span>Mola zamanı! Biraz dinlen 🌿</span><button id="rmb">Tamam</button></div
+      ></div
+    >
+    <script src="js/game.js"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('sw.js').catch(function () {});
+        });
+      }
+    </script>
+  </body>
+</html>
