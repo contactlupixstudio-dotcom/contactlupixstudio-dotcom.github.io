@@ -1,5 +1,5 @@
 // Her yeni sürümde bu adı değiştir (v15 → v16 ...): telefonlar eski dosyaları atıp yenilerini indirir.
-const CACHE = 'tik-kule-v16';
+const CACHE = 'tik-kule-v17';
 
 // Yollar göreli: oyun GitHub Pages'te alt klasörde (kullanici.github.io/repo-adi/) de çalışır.
 const PRECACHE = [
@@ -30,7 +30,8 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))),
+      // Aynı alan adında başka oyunlar da var: sadece Tık Kule'nin eski önbelleklerini sil.
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('tik-kule') && k !== CACHE).map((k) => caches.delete(k)))),
   );
   self.clients.claim();
 });
