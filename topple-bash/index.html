@@ -2843,7 +2843,8 @@ function keyArtLevel(){
 }
 function splash(){
   const s1 = $('#splash1'), s2 = $('#splash2');
-  if (location.hash === '#skip'){ s1.hidden = s2.hidden = true; showHome(); return; }
+  // Açılış ekranları kapalı: oyun direkt ana ekranla açılır, ses ilk dokunuşta başlar.
+  s1.hidden = s2.hidden = true; showHome(); addEventListener('pointerdown', () => ensureAudio(), { once:true, capture:true }); return;
   if (THEME !== 'noel'){ $('#kaRib').textContent = '★ ŞEKER ŞÖLENİ ★'; document.querySelectorAll('.xh').forEach(e => e.remove()); }
   setScreen(null); document.body.classList.add('insplash'); mode = 'level'; buildLevel(keyArtLevel()); state = 'splash';
   ensureAudio(true);
