@@ -1,5 +1,5 @@
 /* Pulse Ring — çevrimdışı çalışma. Güncelleme yayınlarken CACHE sürümünü artır. */
-const CACHE = 'pulse-ring-v3';
+const CACHE = 'pulse-ring-v4';
 const FILES = ['./', 'index.html', 'manifest.json', 'privacy.html', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

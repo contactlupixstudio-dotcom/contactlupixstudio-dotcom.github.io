@@ -8,16 +8,16 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-html,body{margin:0;height:100%;background:#050508;overflow:hidden;font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif;touch-action:none;color:#fff}
+html{--st:env(safe-area-inset-top,0px)}@media (display-mode:fullscreen),(display-mode:standalone){html{--st:max(env(safe-area-inset-top,0px),34px)}}html,body{margin:0;height:100%;background:#050508;overflow:hidden;font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif;touch-action:none;color:#fff}
 #wrap{position:absolute;left:50%;top:0;transform:translateX(-50%);overflow:hidden;background:#0b0b10}
 #c{position:absolute;left:0;top:0;display:block}
 .hud{position:absolute;pointer-events:none}
-#pause{left:1.4em;top:1.6em;flex:none;width:3.1em;height:3.1em;border-radius:50%;background:rgba(255,255,255,.08);border:.2em solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:2.2em;pointer-events:auto;cursor:pointer}
+#pause{left:1.4em;top:calc(1.6em + var(--st));flex:none;width:3.1em;height:3.1em;border-radius:50%;background:rgba(255,255,255,.08);border:.2em solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:2.2em;pointer-events:auto;cursor:pointer}
 #pause span{font-size:.7em;letter-spacing:.05em;color:#fff}
-#sc{left:0;right:0;top:1.2em;text-align:center;text-shadow:0 0 .6em rgba(0,0,0,.8)}
+#sc{left:0;right:0;top:calc(1.2em + var(--st));text-align:center;text-shadow:0 0 .6em rgba(0,0,0,.8)}
 #sc b{display:block;font-size:5.6em;line-height:1;font-weight:900;letter-spacing:.02em}
 #sc small{font-size:1.9em;opacity:.7;letter-spacing:.2em;font-weight:700}
-#hearts{right:1.6em;top:2.2em;font-size:3em;letter-spacing:.08em;text-shadow:0 0 .4em rgba(255,60,90,.6)}
+#hearts{right:1.6em;top:calc(2.2em + var(--st));font-size:3em;letter-spacing:.08em;text-shadow:0 0 .4em rgba(255,60,90,.6)}
 #hearts i{font-style:normal;margin-left:.1em}
 #hearts i.off{opacity:.18;filter:grayscale(1)}
 #comboT{left:0;right:0;bottom:21em;text-align:center;font-size:3.4em;font-weight:900;opacity:0;transition:opacity .15s;text-shadow:0 0 .5em currentColor}
@@ -48,11 +48,11 @@ html,body{margin:0;height:100%;background:#050508;overflow:hidden;font-family:'T
 .row2{display:flex;gap:1.2em}
 #menu{background:rgba(8,10,14,.25)}
 .mtop{position:absolute;top:7em;left:0;right:0}
-#menu .sub{margin-top:.6em;font-size:1.7em;opacity:.5}
+#menu .sub{margin-top:.6em;font-size:2.1em;opacity:.7}
 .mmid{position:absolute;left:0;right:0;bottom:17em;display:flex;flex-direction:column;align-items:center;gap:1.2em}
-#menu .st{font-size:1.9em;opacity:.65}
+#menu .st{font-size:2.3em;opacity:.75}
 .mn .hud,.mn #pws{visibility:hidden}
-.lnk{background:none;border:none;color:#fff;opacity:.5;font:700 1.8em system-ui;letter-spacing:.1em;cursor:pointer;padding:.5em}
+.lnk{background:none;border:none;color:#fff;opacity:.5;font:700 2.2em system-ui;letter-spacing:.1em;cursor:pointer;padding:.5em}
 .ico{position:absolute;bottom:5em;left:0;right:0;display:flex;justify-content:center;gap:2.2em}
 .ib{flex:none;width:3.6em;height:3.6em;border-radius:50%;border:.1em solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#fff;font-size:2.4em;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 #sheet{position:absolute;left:0;right:0;bottom:0;max-height:78%;background:#13131b;border-top:.3em solid rgba(255,255,255,.25);border-radius:2.4em 2.4em 0 0;display:none;flex-direction:column;padding:1.4em 1.6em calc(1.6em + env(safe-area-inset-bottom));touch-action:pan-y;z-index:5}
@@ -62,14 +62,14 @@ html,body{margin:0;height:100%;background:#050508;overflow:hidden;font-family:'T
 #list{overflow-y:auto;flex:1;touch-action:pan-y}
 .row{display:flex;align-items:center;gap:1.1em;padding:1em 1.2em;background:rgba(255,255,255,.06);border-radius:1.6em;margin:.7em 0}
 .row .ic{width:3.6em;height:3.6em;border-radius:50%;flex:none}
-.row .tx{flex:1;text-align:left}.row .tx b{font-size:2.2em;display:block}.row .tx span{font-size:1.5em;opacity:.7}
-.row .bt{font-size:1.9em;min-width:5.6em;padding:.45em .8em}
+.row .tx{flex:1;text-align:left}.row .tx b{font-size:2.6em;display:block}.row .tx span{font-size:1.9em;opacity:.75}
+.row .bt{font-size:2.2em;min-width:5.6em;padding:.45em .8em}
 .tg{width:6em;height:3.2em;border-radius:1.6em;background:rgba(255,255,255,.14);position:relative;cursor:pointer;flex:none}
 .tg:after{content:'';position:absolute;left:.3em;top:.3em;width:2.6em;height:2.6em;border-radius:50%;background:#fff;transition:left .15s}
 .tg.on{background:#13b86a}.tg.on:after{left:3.1em}
 #toast{position:absolute;left:50%;top:70%;transform:translate(-50%,0);background:rgba(0,0,0,.8);border:.2em solid rgba(255,255,255,.3);border-radius:1.4em;padding:.6em 1.4em;font-size:2.2em;font-weight:900;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
 #toast.on{opacity:1}
-#rec{left:0;right:0;top:10em;text-align:center;opacity:0}
+#rec{left:0;right:0;top:calc(10em + var(--st));text-align:center;opacity:0}
 #rec b{display:inline-block;font-size:3.6em;font-weight:900;letter-spacing:.08em;color:#ffd54a;text-shadow:0 0 .5em rgba(255,190,40,.7),0 .1em .3em #000}
 #rec.on{animation:rec 2.4s ease-out}
 @keyframes rec{0%{opacity:0;transform:scale(.4)}12%{opacity:1;transform:scale(1.15)}22%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-.6em)}}
@@ -202,7 +202,7 @@ html,body{margin:0;height:100%;background:#050508;overflow:hidden;font-family:'T
  <div class="mmid"><button class="bt pri" id="bPlay">BAŞLA</button><div class="st" id="mSt"></div><button class="lnk" id="bRestart" style="display:none">BAŞTAN BAŞLA</button></div>
  <div class="ico"><button class="ib" id="bDaily">📅</button><button class="ib" id="bSkin">🎨</button><button class="ib" id="bSet">⚙</button></div></div>
 <div class="ov" id="over"><h2 id="oT">OYUN BİTTİ</h2><div class="st" id="oS"></div>
- <button class="bt alt" id="bCont">📺 DEVAM ET (+1 CAN)</button><button class="bt pri" id="bAgain" style="font-size:3em">TEKRAR</button><button class="bt sm" id="bMenu">MENÜ</button></div>
+ <button class="bt alt" id="bCont">❤️ DEVAM ET (+1 CAN)</button><button class="bt pri" id="bAgain" style="font-size:3em">TEKRAR</button><button class="bt sm" id="bMenu">MENÜ</button></div>
 <div class="ov" id="adov"><h2>REKLAM ALANI</h2><div class="st" id="adS">Örnek reklam…</div></div>
 <div id="sheet"><div class="x" id="sx">✕</div><h2 id="shT"></h2><div id="list"></div></div>
 <div id="toast"></div>
@@ -227,7 +227,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const LANG=()=>S.lang||((navigator.language||'').toLowerCase().startsWith('tr')?'tr':'en');
 const EN={'BÖLÜM ':'LEVEL ','GÜN ':'DAY ',' TAMAM':' CLEAR','Bölüm ':'Level ',' • Bölüm ':' • Level ','Skor ':'Score ',' • Skor ':' • Score ','En iyi ':'Best ',' • En iyi ':' • Best ',
 'BAŞLA':'PLAY','DEVAM':'RESUME','BAŞTAN BAŞLA':'START OVER','OYUNU BIRAK':'QUIT GAME','OYUN BİTTİ':'GAME OVER','GÜNLÜK BİTTİ':'DAILY OVER','GÜNLÜK TAMAM!':'DAILY COMPLETE!',
-'📺 DEVAM ET (+1 CAN)':'📺 CONTINUE (+1 LIFE)','TEKRAR':'AGAIN','MENÜ':'MENU','REKLAM ALANI':'AD SPACE','Örnek reklam… ':'Sample ad… ','YENİ REKOR!':'NEW RECORD!','🏆 YENİ REKOR!':'🏆 NEW RECORD!',
+'❤️ DEVAM ET (+1 CAN)':'❤️ CONTINUE (+1 LIFE)','TEKRAR':'AGAIN','MENÜ':'MENU','REKLAM ALANI':'AD SPACE','Örnek reklam… ':'Sample ad… ','YENİ REKOR!':'NEW RECORD!','🏆 YENİ REKOR!':'🏆 NEW RECORD!',
 'Bu oyunda ★ ':'This run ★ ','Bugünün en iyisi ':"Today's best ",'🔥 Seri ':'🔥 Streak ',' gün • +10 ★':' days • +10 ★',
 '⏳ Yavaş çekim':'⏳ Slow motion','🎯 Geniş yay':'🎯 Wide arc','❤️ Can':'❤️ Life','MÜKEMMEL +':'PERFECT +','KOMBO x':'COMBO x','TUZAK!':'TRAP!','ERKEN':'EARLY','GEÇ':'LATE','KAÇTI':'MISSED',
 '🔥 ATEŞ MODU ×2':'🔥 FEVER MODE ×2','🔥 ATEŞ ×2':'🔥 FEVER ×2','HIZ BOSS':'SPEED BOSS','KAYAN BOSS':'SLIDING BOSS','ÇİFT ÇUBUK BOSS':'TWIN NEEDLE BOSS',
@@ -238,7 +238,7 @@ const EN={'BÖLÜM ':'LEVEL ','GÜN ':'DAY ',' TAMAM':' CLEAR','Bölüm ':'Level
 'Klasik':'Classic','Beyaz çubuk':'White needle','Renkli iz bırakır':'Leaves a colored trail','Kıvılcım':'Spark','Çubuk kıvılcım saçar':'Needle throws sparks','Gökkuşağı':'Rainbow',
 'Renk değiştiren çubuk':'Color-shifting needle','Altın':'Gold','Altın ışıltı':'Golden shimmer','Plazma':'Plasma','Kalın, parlayan çubuk':'Thick, glowing needle'};
 const TR=k=>LANG()==='tr'?k:(EN[k]!=null?EN[k]:k);
-function applyLang(){document.documentElement.lang=LANG();$('bCont').textContent=TR('📺 DEVAM ET (+1 CAN)');$('bAgain').textContent=TR('TEKRAR');$('bMenu').textContent=TR('MENÜ');document.querySelector('#adov h2').textContent=TR('REKLAM ALANI');document.querySelector('#rec b').textContent=TR('YENİ REKOR!')}
+function applyLang(){document.documentElement.lang=LANG();$('bCont').textContent=TR('❤️ DEVAM ET (+1 CAN)');$('bAgain').textContent=TR('TEKRAR');$('bMenu').textContent=TR('MENÜ');document.querySelector('#adov h2').textContent=TR('REKLAM ALANI');document.querySelector('#rec b').textContent=TR('YENİ REKOR!')}
 const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()+''};
 /* ===== SES (tok, alçak) ===== */
 let AC=null,MG=null,MUS=null,NB=null,musicOn=false,kickT=null;
@@ -375,7 +375,7 @@ $('bCont').onclick=()=>{ac();SFX.ui();ADS.rewarded(ok=>{if(ok){G.cont=true;G.liv
 $('pause').onclick=()=>{if(G.state==='play'){G.state='paused';ac();SFX.ui();$('menu').classList.add('on');menuInfo()}};
 ['pw0','pw1','pw2'].forEach((id,i)=>$(id).addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();ac();usePower(i)}));
 /* reklam yer tutucu — gerçek SDK sonra buraya bağlanacak */
-const ADS={rewarded(cb){const o=$('adov');o.classList.add('on');let n=2;$('adS').textContent=TR('Örnek reklam… ')+n;const iv=setInterval(()=>{n--;if(n<=0){clearInterval(iv);o.classList.remove('on');cb(true)}else $('adS').textContent=TR('Örnek reklam… ')+n},1000)}};
+const ADS={real:false,rewarded(cb){if(!ADS.real){cb(true);return}const o=$('adov');o.classList.add('on');let n=2;$('adS').textContent=TR('Örnek reklam… ')+n;const iv=setInterval(()=>{n--;if(n<=0){clearInterval(iv);o.classList.remove('on');cb(true)}else $('adS').textContent=TR('Örnek reklam… ')+n},1000)}};
 cv.addEventListener('pointerdown',e=>{e.preventDefault();ac();tap()});
 addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();tap()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&G.state==='play'){G.state='paused';$('menu').classList.add('on');menuInfo()}save()});
