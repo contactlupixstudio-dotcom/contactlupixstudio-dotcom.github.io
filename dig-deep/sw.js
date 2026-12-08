@@ -1,5 +1,5 @@
 /* Dig Deep — çevrimdışı çalışma. Güncelleme yayınlarken CACHE sürümünü artır. */
-const CACHE = 'dig-deep-v5';
+const CACHE = 'dig-deep-v6';
 const FILES = ['./', 'index.html', 'index.js', 'index.audio.worklet.js', 'index.audio.position.worklet.js', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
