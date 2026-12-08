@@ -4282,7 +4282,7 @@ function startGame(fresh){
   audioInit();if(AU.ctx&&AU.ctx.state==='suspended')AU.ctx.resume();
   $('start').classList.add('hidden');initPlayer(fresh);devStart(fresh);
   if(fresh){const intro=$('intro');intro.classList.remove('hidden');const lines=[...intro.querySelectorAll('.line')];let k=0,done=false;
-    const fin=()=>{if(done)return;done=true;intro.classList.add('hidden');running=true;startQuest('A1');setTimeout(()=>toast('Sol alttaki joystick'le yürü.'),1200);};
+    const fin=()=>{if(done)return;done=true;intro.classList.add('hidden');running=true;startQuest('A1');setTimeout(()=>toast('Sol alttaki joystick’le yürü.'),1200);};
     const step=()=>{if(done)return;if(k<lines.length){lines[k].classList.add('show');k++;setTimeout(step,1900);}else setTimeout(fin,1400);};step();
     intro.addEventListener('click',fin,{once:true});}
   else{running=true;if(S.flags.newWorld){delete S.flags.newWorld;toast('🌊 Ufukta yeni kıyılar belirdi! Dünya genişledi.');setTimeout(()=>toast('⚓ Limanlardaki kaptanlar seni Ayazdiyar’a, Kumdiyar’a ve Mercan Adaları’na götürür.'),3800);save();}else toast('Tekrar hoş geldin, haritacı.');setTimeout(storyKick,6000);}}
