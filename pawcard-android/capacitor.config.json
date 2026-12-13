@@ -1,0 +1,9 @@
+{
+  "appId": "com.lupixstudio.pawcard",
+  "appName": "PawCard",
+  "webDir": "www",
+  "android": { "allowMixedContent": false, "webContentsDebuggingEnabled": false },
+  "plugins": {
+    "LocalNotifications": { "smallIcon": "ic_stat_paw", "iconColor": "#3f9a8b" }
+  }
+}
