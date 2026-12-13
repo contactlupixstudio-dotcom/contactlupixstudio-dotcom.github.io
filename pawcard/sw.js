@@ -1,6 +1,6 @@
 // PawCard service worker: uygulama dosyalarını önbelleğe alır, internetsiz açılış sağlar.
 // Yeni sürüm yayınlarken VERSION'ı artır.
-const VERSION = 'pawcard-v1';
+const VERSION = 'pawcard-v2';
 const FILES = [
   './pawcard.html',
   './manifest.webmanifest',
