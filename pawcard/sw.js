@@ -1,6 +1,6 @@
 // PawCard service worker: uygulama dosyalarını önbelleğe alır, internetsiz açılış sağlar.
 // Yeni sürüm yayınlarken VERSION'ı artır.
-const VERSION = 'pawcard-v9';
+const VERSION = 'pawcard-v10';
 const FILES = [
   './pawcard.html',
   './gizlilik.html',
@@ -47,4 +47,9 @@ self.addEventListener('fetch', e => {
       return res;
     }).catch(() => caches.match(req, {ignoreSearch: true}).then(r => r || (req.mode === 'navigate' ? caches.match('./pawcard.html') : undefined)))
   );
+});
+// Hatırlatma bildirimine dokununca uygulamayı öne getir.
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({type: 'window'}).then(l => { const c = l.find(x => x.url.includes('/pawcard/')); return c ? c.focus() : self.clients.openWindow('./pawcard.html'); }));
 });
