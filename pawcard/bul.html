@@ -1,0 +1,44 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#85593d">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>PawCard</title>
+<style>
+body{margin:0;background:#fffdf9;color:#2a1d14;font:16px/1.45 system-ui,sans-serif;text-align:center}
+main{max-width:360px;margin:0 auto;padding:26px 18px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.paw{width:96px;height:96px;fill:#a8785a;background:#f3e9de;border-radius:50%;padding:18px;box-sizing:border-box}
+h1{margin:0;font-size:26px}p{margin:0}
+.al{width:100%;box-sizing:border-box;text-align:left;background:#fbeee9;border:1px solid #e7b9a8;border-radius:14px;padding:10px 14px;overflow-wrap:anywhere}.al small{display:block;color:#8a5a4a;font-size:12px}.al b{display:block}
+a.b,button.b{display:block;width:100%;box-sizing:border-box;border-radius:14px;padding:14px;font:700 16px system-ui,sans-serif;text-decoration:none;border:1px solid #d9c6b3;background:#fff;color:#6e4a33;cursor:pointer}
+a.b.main{background:#85593d;border-color:#85593d;color:#fffaf3;font-size:18px}
+.who{color:#857467;font-size:14px;overflow-wrap:anywhere}output{font-size:13px;color:#a5452b;min-height:1em}
+footer{font-size:12px;color:#a2948a;margin-top:14px}
+</style></head><body><main id="m"></main>
+<script>
+(()=>{
+const T={
+tr:{send:'Konum mesajını gönder',hi:'Merhaba, ben {n}',lost:'Kaybolmuş olabilirim. Sahibimi arar mısınız?',al:'Alerjiler',md:'Kullandığı ilaçlar',call:'Sahibimi ara',wa:'WhatsApp’tan yaz',loc:'Konumumu gönder',msg:'Merhaba, {n} yanımda. Künyesinden ulaşıyorum.',at:'Konumum: ',wait:'Konum alınıyor…',no:'Konum alınamadı. Lütfen telefonla arayın.',empty:'Bu sayfa PawCard künyesindeki QR kodla açılır.'},
+en:{send:'Send the location message',hi:'Hi, I am {n}',lost:'I may be lost. Could you call my owner?',al:'Allergies',md:'Medicines',call:'Call my owner',wa:'Message on WhatsApp',loc:'Send my location',msg:'Hello, {n} is with me. I found your number on the tag.',at:'My location: ',wait:'Getting location…',no:'Could not get the location. Please call.',empty:'This page opens from the QR code on a PawCard tag.'},
+es:{send:'Enviar el mensaje con la ubicación',hi:'Hola, soy {n}',lost:'Puede que me haya perdido. ¿Llamas a mi dueño?',al:'Alergias',md:'Medicamentos',call:'Llamar a mi dueño',wa:'Escribir por WhatsApp',loc:'Enviar mi ubicación',msg:'Hola, {n} está conmigo. He visto tu número en la placa.',at:'Mi ubicación: ',wait:'Obteniendo ubicación…',no:'No se pudo obtener la ubicación. Llama, por favor.',empty:'Esta página se abre desde el código QR de una placa PawCard.'},
+pt:{send:'Enviar a mensagem com a localização',hi:'Oi, eu sou {n}',lost:'Posso estar perdido. Pode ligar para meu tutor?',al:'Alergias',md:'Remédios',call:'Ligar para meu tutor',wa:'Escrever no WhatsApp',loc:'Enviar minha localização',msg:'Olá, {n} está comigo. Vi seu número na plaquinha.',at:'Minha localização: ',wait:'Obtendo localização…',no:'Não foi possível obter a localização. Ligue, por favor.',empty:'Esta página abre pelo QR da plaquinha PawCard.'},
+de:{send:'Standort-Nachricht senden',hi:'Hallo, ich bin {n}',lost:'Vielleicht habe ich mich verlaufen. Rufst du meinen Halter an?',al:'Allergien',md:'Medikamente',call:'Halter anrufen',wa:'Per WhatsApp schreiben',loc:'Standort senden',msg:'Hallo, {n} ist bei mir. Ich habe deine Nummer auf der Marke.',at:'Mein Standort: ',wait:'Standort wird ermittelt…',no:'Standort nicht verfügbar. Bitte anrufen.',empty:'Diese Seite öffnet sich über den QR-Code einer PawCard-Marke.'}};
+const PAW='<svg class="paw" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="4.8" cy="10.5" rx="2.3" ry="3"/><ellipse cx="9.3" cy="5.5" rx="2.4" ry="3.2"/><ellipse cx="14.7" cy="5.5" rx="2.4" ry="3.2"/><ellipse cx="19.2" cy="10.5" rx="2.3" ry="3"/><path d="M12 11c3.8 0 6.8 5 5.8 8-1 2.5-3.8 1-5.8 1s-4.8 1.5-5.8-1c-1-3 2-8 5.8-8Z"/></svg>';
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* international form for wa.me, or '' when it cannot be known */
+function intl(p,l){let d=p.replace(/[^\d+]/g,'');if(d.startsWith('+'))return d.slice(1).replace(/\D/g,'');d=d.replace(/\D/g,'');if(d.startsWith('00'))return d.slice(2);
+ if(l==='tr'){if(/^0\d{10}$/.test(d))return '9'+d;if(/^5\d{9}$/.test(d))return '90'+d;if(/^90\d{10}$/.test(d))return d}return ''}
+function draw(){const m=document.getElementById('m'),raw=location.hash.slice(1).split('~').map(v=>{try{return decodeURIComponent(v)}catch(e){return ''}});
+ const [n='',ph='',own='',al='',md='',lg='']=raw.map((v,i)=>v.slice(0,[20,20,30,40,40,2][i]||10));
+ const l=T[lg]?lg:(T[(navigator.language||'').slice(0,2)]?navigator.language.slice(0,2):'en'),x=T[l],phone=ph.replace(/[^\d+ ()-]/g,'');
+ document.documentElement.lang=l;
+ if(!n||!/\d{5}/.test(phone.replace(/\D/g,''))){m.innerHTML=PAW+'<p>'+x.empty+'</p><footer>PawCard</footer>';return}
+ const tel=phone.replace(/[^\d+]/g,''),wa=intl(phone,l),msg=x.msg.replace('{n}',n),sms=body=>'sms:'+tel+(/iPhone|iPad|Mac/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(body);
+ const send=body=>wa?'https://wa.me/'+wa+'?text='+encodeURIComponent(body):sms(body);
+ m.innerHTML=PAW+'<h1>'+x.hi.replace('{n}',()=>esc(n))+'</h1><p>'+x.lost+'</p>'+(al||md?'<div class="al">'+(al?'<small>'+x.al+'</small><b>'+esc(al)+'</b>':'')+(md?'<small>'+x.md+'</small><b>'+esc(md)+'</b>':'')+'</div>':'')
+  +'<a class="b main" href="tel:'+tel+'">📞 '+x.call+'</a>'+(wa?'<a class="b" target="_blank" rel="noopener noreferrer" href="'+send(msg)+'">💬 '+x.wa+'</a>':'')
+  +'<button class="b" id="loc">📍 '+x.loc+'</button><output id="o"></output><p class="who">'+esc([own,phone].filter(Boolean).join(' · '))+'</p><footer>PawCard</footer>';
+ document.getElementById('loc').onclick=()=>{const o=document.getElementById('o');if(!navigator.geolocation){o.textContent=x.no;return}o.textContent=x.wait;
+  navigator.geolocation.getCurrentPosition(p=>{const url=send(msg+' '+x.at+'https://maps.google.com/?q='+p.coords.latitude.toFixed(5)+','+p.coords.longitude.toFixed(5));
+    o.innerHTML='';const a=document.createElement('a');a.className='b main';a.href=url;if(wa){a.target='_blank';a.rel='noopener noreferrer'}a.textContent=x.send+' →';o.appendChild(a)},
+   ()=>{o.textContent=x.no},{enableHighAccuracy:true,timeout:15000})}}
+addEventListener('hashchange',draw);draw();
+})();
+</script></body></html>
